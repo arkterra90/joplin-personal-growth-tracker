@@ -29,6 +29,12 @@ The manifest targets Joplin Desktop 3.7.24 and newer. See the [acceptance record
 | 🟥 | Missed | 0 |
 | — | Outside the habit schedule | Excluded from calculations |
 
+## Log from either editor
+
+In Rich Text, open this month’s tracker and click **Log today’s habits** above the daily table. You can also run **Open Today’s Habits** from **Tools → Personal Growth Tracker** or the command palette in either editor. Choose a status beside each habit in the panel. Joplin updates the daily table and monthly scorecard in the same note. The panel labels off-schedule habits and can open or create the tracker for the current month.
+
+In Rich Text, the panel briefly switches through the Markdown editor after Joplin saves pending edits. It returns to Rich Text after saving the habit. You can keep writing reflections in Rich Text and use the panel to log habits. The Markdown editor also offers inline dropdowns in the daily table.
+
 ## Habits and templates
 
 **Manage Growth Habits** edits the synchronized habit library. Add or rename habits, move them up or down, and choose active, paused, or archived status. Set a description, completion and partial standards, goal, partial credit, applicable weekdays, and accent color. The starter habits are Quiet Time, Up by 5 AM, Sleep, Reading for Growth, and Water, each with a 90% goal.

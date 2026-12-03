@@ -1,0 +1,24 @@
+.pgt-rich-launcher {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .4rem .65rem;
+    margin: .45rem 0;
+}
+.pgt-rich-launcher button {
+    cursor: pointer;
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    background: color-mix(in srgb, currentColor 7%, transparent);
+    border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+    border-radius: 5px;
+    padding: .3em .7em;
+}
+.pgt-rich-launcher button:hover {
+    background: color-mix(in srgb, currentColor 12%, transparent);
+}
+.pgt-rich-launcher button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}

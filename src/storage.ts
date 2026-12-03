@@ -5,11 +5,11 @@ import { TrackerRecord } from './core/annual';
 import { defaultLibrary, Library, libraryMarker, Metadata, noteId, trackerMarker } from './core/model';
 import { parseLibrary, parseTracker, readTrackerMetadata, TrackerError } from './core/markdown';
 
-export interface Note { id: string; title: string; body: string; parent_id: string; is_conflict?: number; deleted_time?: number }
+export interface Note { id: string; title: string; body: string; parent_id: string; is_conflict?: number; deleted_time?: number; markup_language?: number }
 export interface Folder { id: string; title: string; parent_id?: string; children?: Folder[] }
 export interface ImportIssue { noteId: string; title: string; message: string; meta?: Metadata }
 interface Indexed { record?: TrackerRecord; library?: true; issue?: ImportIssue }
-const fields = ['id', 'title', 'body', 'parent_id', 'is_conflict', 'deleted_time'];
+const fields = ['id', 'title', 'body', 'parent_id', 'is_conflict', 'deleted_time', 'markup_language'];
 
 async function* pages<T>(path: string[], query: Record<string, unknown>): AsyncGenerator<T> {
     let page = 1;

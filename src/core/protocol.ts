@@ -2,8 +2,10 @@ import { libraryMarker, noteId, record, validHabitList, validLibrary, validMetad
 import { Edit, lineEnding, managedBlock, managedEdit, metadataLine, parseLibrary, TrackerError } from './markdown';
 import { Day } from './model';
 import { librarySummary, migrationEdits, snapshotEdits } from './template';
+import { readTodayChange, todayStatusEdits } from './today';
 
 export const editorContentId = 'pgt-cm6';
+export const richTextContentId = 'pgt-rich-text';
 export const liveRead = 'pgtReadLiveNote';
 export const liveEdit = 'pgtEditLiveNote';
 export const sourceToggle = 'pgtToggleMarkdownSource';
@@ -17,6 +19,11 @@ export const validEditorOptions = (input: unknown): input is EditorOptions =>
 export function resolveLiveEdits(body: string, actualNote: unknown, request: unknown, today: Day): Edit[] {
     if (!record(request) || !noteId(request.noteId) || actualNote !== request.noteId || typeof request.expected !== 'string' ||
         request.expected !== body) throw new TrackerError('The note or its text changed after preview. Reopen the command to review the latest version.');
+    if (request.kind === 'today') {
+        const change = readTodayChange(request.change, today);
+        if (change.noteId !== actualNote) throw new TrackerError('The selected note changed. Open the tracker and try again.');
+        return todayStatusEdits(body, change, today);
+    }
     if (request.kind === 'convert' && validMetadata(request.meta)) return migrationEdits(body, request.meta, today);
     if (request.kind === 'snapshot' && validHabitList(request.habits)) return snapshotEdits(body, request.habits, today);
     if (request.kind === 'library' && validLibrary(request.library)) {

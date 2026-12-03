@@ -64,7 +64,8 @@ export function metadataLine(marker: string, value: Metadata | Library): string 
     const json = JSON.stringify(value).replace(/[<>&-]/g, char => `\\u${char.charCodeAt(0).toString(16).padStart(4, '0')}`);
     return `${markerPrefix(marker)}${json} -->`;
 }
-export const readTrackerMetadata = (body: string) => readMetadata(linesOf(body), trackerMarker, validMetadata)?.value ?? null;
+export const parseTrackerMetadata = (body: string) => readMetadata(linesOf(body), trackerMarker, validMetadata);
+export const readTrackerMetadata = (body: string) => parseTrackerMetadata(body)?.value ?? null;
 export const parseLibrary = (body: string) => readMetadata(linesOf(body), libraryMarker, validLibrary);
 
 export const lineEnding = (body: string) => body.includes('\r\n') ? '\r\n' : '\n';
@@ -222,7 +223,7 @@ function signature(content: string): string {
 export function managedBlock(kind: 'score' | 'standards' | 'library', content: string): string {
     return `<!-- pgt-${kind}:start ${signature(content)} -->\n${content}\n<!-- pgt-${kind}:end -->`;
 }
-export function managedEdit(body: string, kind: 'score' | 'standards' | 'library', content: string): Edit | null {
+export function managedRange(body: string, kind: 'score' | 'standards' | 'library'): Range | null {
     const lines = linesOf(body);
     const starts = lines.filter(line => line.outside && line.text.startsWith(`<!-- pgt-${kind}:start`));
     const ends = lines.filter(line => line.outside && line.text.startsWith(`<!-- pgt-${kind}:end`));
@@ -235,7 +236,12 @@ export function managedEdit(body: string, kind: 'score' | 'standards' | 'library
     if (start.text !== `<!-- pgt-${kind}:start ${signature(previous)} -->` || end.text !== `<!-- pgt-${kind}:end -->`) {
         throw new TrackerError(`The managed ${kind} block contains manual changes. Move those changes outside the marked block or undo them first.`);
     }
-    return { from: start.from, to: end.to, insert: managedBlock(kind, content).replace(/\n/g, lineEnding(body)) };
+    return { from: start.from, to: end.to };
+}
+
+export function managedEdit(body: string, kind: 'score' | 'standards' | 'library', content: string): Edit | null {
+    const range = managedRange(body, kind);
+    return range ? { ...range, insert: managedBlock(kind, content).replace(/\n/g, lineEnding(body)) } : null;
 }
 
 export function scoreMarkdown(score: MonthScore, remaining: number): string {

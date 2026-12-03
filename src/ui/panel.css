@@ -85,3 +85,22 @@ fieldset { min-width: 0; margin: 10px 0 0; border: 1px solid var(--pgt-line); bo
 .pgt-down { color: var(--pgt-negative); }
 .pgt-up, .pgt-down, .pgt-same { white-space: nowrap; }
 .pgt-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pgt-today-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin-top: 6px; }
+.pgt-today-note h2 { overflow-wrap: anywhere; }
+.pgt-today-score { margin: 0 0 8px; }
+.pgt-today .pgt-today-note { margin-top: 12px; }
+.pgt-today-habits { margin: 0; padding: 0; list-style: none; }
+.pgt-today-habits li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px 12px;
+    border-top: 1px solid var(--pgt-line);
+    padding: 8px 0;
+}
+.pgt-today-habits li > div { flex: 1 1 105px; min-width: 0; overflow-wrap: anywhere; }
+.pgt-today-habits label { font-weight: 650; }
+.pgt-today-habits small { display: block; margin-top: 1px; }
+.pgt-today-off { opacity: .78; }
+.pgt-today > button { display: block; margin-top: 5px; }

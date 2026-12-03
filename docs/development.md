@@ -19,6 +19,8 @@ Joplin’s commands and menus provide access to the plugin. The Markdown editor 
 
 The annual panel derives results from note metadata and table records. Discovery uses the paginated Data API, including conflict notes. Only parsed tracker data and candidate settings note IDs are cached. Individual note events refresh that note. Sync completion and manual Refresh rebuild discovery. The panel waits for Joplin’s note events to reflect persisted editor changes. [Joplin Data API](https://joplinapp.org/help/api/references/rest_api/) · [Panels API](https://joplinapp.org/api/references/plugin_api/classes/joplinviews.panels.html)
 
+The **Today’s Habits** panel validates the selected note ID, today’s date, the tracker ID, and the cell’s prior status. Markdown updates use the bound CodeMirror instance. In Rich Text, the panel waits for Joplin’s editor toggle to become available, then checks the live Markdown before applying a scoped editor transaction. It polls for the saved note before returning to Rich Text and stops the handoff if the note selection changes. A Markdown-It content script uses Joplin’s preserved-source blocks for the tracker metadata, daily table, scorecard, and standards so Rich Text saves can retain their original Markdown. The Rich Text renderer adds the panel launcher inside the preserved table wrapper and validates its tracker ID against the selected note. [Joplin content-script reference](https://joplinapp.org/api/references/plugin_api/enums/contentscripttype.html#supporting-the-rich-text-editor)
+
 ## Portable Markdown schema
 
 Notes with the generated `<!-- pgt-tracker … -->` comment contain one JSON object. Version 1 fields are:

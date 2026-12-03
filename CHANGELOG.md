@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.1
+
+- Added a **Log today’s habits** button above the daily table in the Rich Text editor.
+
+## 1.1.0
+
+- Added the Today’s Habits panel for logging from the Markdown and Rich Text editors.
+- Preserved tracker metadata, the daily table, and generated score and standards blocks when saving Rich Text reflections.
+
 ## 1.0.0
 
 - Added interactive CodeMirror 6 habit tracking with complete, partial, missed, and unrecorded states.

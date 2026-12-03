@@ -1,4 +1,18 @@
-# Version 1.0.0 acceptance
+# Desktop acceptance
+
+## Version 1.1.1
+
+Verified December 3, 2026 in Joplin Desktop 3.7.24 on macOS. A Rich Text note displayed one **Log today’s habits** button above the Daily Habit Tracker table. Clicking it opened the panel without modifying the note. Logging a habit from the panel saved the status and returned to Rich Text. The launcher stayed out of the saved Markdown. TypeScript checking, all 33 automated tests, and the production build passed.
+
+## Version 1.1.0
+
+Verified December 3, 2026 in Joplin Desktop 3.7.24 on macOS with an isolated profile and synthetic tracker notes.
+
+- The packaged archive opened **Today’s Habits** in both editor modes. All four statuses saved to the correct cell in Markdown. A stale selection after switching notes was rejected.
+- With Rich Text open, a habit update immediately after editing a reflection saved both changes, updated the monthly scorecard, preserved the tracker metadata, and returned to Rich Text.
+- Strict TypeScript checking, all 33 automated tests, and the production JPL build passed.
+
+## Version 1.0.0
 
 Tested December 3, 2026, with Joplin Desktop 3.7.24 on macOS and Node.js 24.22.0. The desktop checks ran against a disposable Joplin development profile containing synthetic notes. The release archive was accepted by Joplin’s Install from file service and loaded on restart. The primary profile was outside the test.
 
