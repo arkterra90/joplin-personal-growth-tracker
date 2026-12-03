@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.2
+
+- Added the source repository link and light and dark theme screenshots to the Joplin listing metadata.
+
 ## 1.1.1
 
 - Added a **Log today’s habits** button above the daily table in the Rich Text editor.

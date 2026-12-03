@@ -1,6 +1,6 @@
 {
   "name": "joplin-plugin-personal-growth-tracker",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "scripts": {
     "dist": "webpack --env joplin-plugin-config=buildMain && webpack --env joplin-plugin-config=buildExtraScripts && webpack --env joplin-plugin-config=createArchive",
     "prepare": "npm run dist",
@@ -14,7 +14,9 @@
     "joplin-plugin"
   ],
   "files": [
-    "publish"
+    "publish",
+    "docs/screenshots/tracker-light.png",
+    "docs/screenshots/tracker-dark.png"
   ],
   "devDependencies": {
     "@types/node": "^18.7.13",
@@ -32,5 +34,9 @@
   },
   "engines": {
     "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arkterra90/joplin-personal-growth-tracker.git"
   }
 }
